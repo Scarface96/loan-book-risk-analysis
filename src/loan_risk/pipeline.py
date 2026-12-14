@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from . import analysis, db  # noqa: E402
+from . import analysis, dashboard, db  # noqa: E402
 from .generate_data import NEW_CUTOFF, OLD_CUTOFF, POLICY_CHANGE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -244,6 +244,7 @@ def run(data_dir: Path, out_dir: Path) -> dict:
     for name, df in tables.items():
         df.to_csv(out_dir / (name.lower().replace(" ", "_").replace(",", "") + ".csv"), index=False)
     (out_dir / "findings.json").write_text(json.dumps(findings, indent=2))
+    dashboard.build(out_dir, out_dir.parent / "docs")
     return findings
 
 

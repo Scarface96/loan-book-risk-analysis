@@ -4,6 +4,12 @@
 
 A credit risk review of a consumer lender's loan book: vintage curves, roll rates, risk by channel and credit score, and a before-and-after review of a change to the lending policy.
 
+## Dashboard
+
+[![Loan book risk dashboard](docs/dashboard.svg)](docs/dashboard.svg)
+
+**[Open the interactive dashboard](https://scarface96.github.io/loan-book-risk-analysis/)** for hover tooltips and the data behind every chart. Both versions are built from `reports/` by `src/loan_risk/dashboard.py` as plain SVG and HTML, with no charting library, so they open in any browser with nothing to install.
+
 ## Business question
 
 In July 2025 the lender lowered its minimum credit score from 600 to 560 to grow volume. Eighteen months of data later, the credit committee asks:
@@ -69,10 +75,11 @@ pip install -e .
 
 python -m loan_risk.generate_data   # rebuild data/ (optional, it is committed)
 python -m loan_risk.pipeline        # writes reports/ and prints the findings
-pytest -q                           # 10 tests
+python -m loan_risk.dashboard       # rebuilds docs/ from reports/ (the pipeline also does this)
+pytest -q                           # 13 tests
 ```
 
-Open `reports/report.html` in a browser for the full report.
+Open `docs/index.html` in a browser for the dashboard, or `reports/report.html` for the full report.
 
 ## Project structure
 
@@ -84,10 +91,13 @@ src/loan_risk/
   db.py                loads the CSVs into SQLite and runs the SQL files
   analysis.py          loan outcomes, policy comparison and curves by group
   pipeline.py          runs everything and writes the report
-tests/                 pytest tests for the simulation, SQL and analysis
+  dashboard.py         builds the one-page dashboard in docs/
+  svgkit.py            small SVG chart kit used by the dashboard
+tests/                 pytest tests for the simulation, SQL, analysis and dashboard
 reports/               findings.json, CSV tables, charts and report.html
+docs/                  dashboard.svg and the interactive index.html
 ```
 
 ## Tools
 
-Python (pandas, NumPy, Matplotlib), SQL (SQLite with CTEs, window functions and LAG), pytest, GitHub Actions.
+Python (pandas, NumPy, Matplotlib, hand-built SVG dashboard), SQL (SQLite with CTEs, window functions and LAG), pytest, GitHub Actions.
