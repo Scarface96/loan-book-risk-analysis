@@ -1,0 +1,40 @@
+{
+  "loans": 16941,
+  "disbursed": 19665530.0,
+  "written_off": 488404.0,
+  "policy_change": {
+    "pre_rate": 0.0611,
+    "post_rate": 0.0736,
+    "post_rate_without_new_band": 0.0577,
+    "new_band_rate": 0.161,
+    "new_band_share_of_post_loans": 0.15,
+    "new_band_share_of_post_disbursed": 0.1501,
+    "new_band_share_of_post_early_arrears": 0.3362,
+    "new_band_share_of_post_write_offs": 0.3452,
+    "new_band_loans": 1409,
+    "new_band_disbursed": 1639050.0
+  },
+  "ever_30_by_6_by_channel": {
+    "Branch": 0.0747,
+    "Digital": 0.1013,
+    "Payroll deduction": 0.0351
+  },
+  "ever_30_by_6_by_score_band": {
+    "560-599": 0.161,
+    "600-639": 0.0999,
+    "640-679": 0.055,
+    "680-719": 0.0274,
+    "720+": 0.0221
+  },
+  "par30_june_2025": 0.037,
+  "par30_latest": 0.0378,
+  "headlines": [
+    "The lender paid out 16,941 loans worth 19,665,530 between January 2024 and October 2026. 488,404 (2.5% of the amount paid out) has been written off so far.",
+    "Lowering the minimum credit score from 600 to 560 in July 2025 raised early arrears. Loans that were more than 30 days late within 6 months rose from 6.1% before the change to 7.4% after it.",
+    "The new 560-599 band explains the whole rise. Without it, loans made after the change ran at 5.8%, no worse than before. The band itself ran at 16.1%.",
+    "The band brought 15% of loans after the change but 34% of early arrears and 35% of write-offs so far.",
+    "Channel matters as much as score. Digital loans fell behind at 10.1% by month 6, against 3.5% for payroll deduction, and write-offs were 4.4% of the amount paid out against 1.5%.",
+    "Each month 3.4% of current loans miss a payment, and 47% of those catch up the next month. Once a loan reaches 90+ days, 75% are written off the following month. At these rates, 7% of loans that reach 1-30 days roll straight through to a write-off without catching up.",
+    "The month-end view hid the problem. PAR30 stayed between 2.9% and 4.1% after the change, because a growing book of young loans that had not yet had time to fall behind diluted the arrears. Only the vintage curves show the riskier loans."
+  ]
+}

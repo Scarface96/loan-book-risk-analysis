@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loan-risk"
+version = "1.0.0"
+description = "Consumer loan book risk analysis: vintage curves, roll rates, segment risk and a credit policy review."
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.2", "numpy>=1.26", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
